@@ -1,0 +1,9 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro

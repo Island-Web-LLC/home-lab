@@ -1,0 +1,31 @@
+services:
+  appointment-checker:
+    image: python:3.13-slim
+    command: python /app/appointment_checker.py
+    restart: "no"
+    init: true
+    mem_limit: 128m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SLACK_WEBHOOK: ${SLACK_WEBHOOK:?set this in Komodo}
+      DATA_DIR: /data
+    volumes:
+      - ./appointment_checker.py:/app/appointment_checker.py:ro
+      - /srv/data/appointment-checker:/data
+
+  results-page:
+    image: python:3.13-slim
+    command: python -m http.server 8010 --directory /public
+    restart: unless-stopped
+    init: true
+    mem_limit: 64m
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:8010:8010"
+    volumes:
+      - /srv/data/appointment-checker/public:/public:ro

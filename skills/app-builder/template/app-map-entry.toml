@@ -1,0 +1,12 @@
+
+[[stack]]
+name = "app-name"
+[stack.config]
+server = "REPLACE_ME"       # the Air it runs on
+repo = "islandwebllc-arch/home-lab"
+run_directory = "apps/app-name"
+file_paths = ["compose.yaml"]
+ignore_services = ["app-name"]   # it exits after each run, which is normal
+environment = """
+SLACK_WEBHOOK = [[SLACK_WEBHOOK]]
+"""

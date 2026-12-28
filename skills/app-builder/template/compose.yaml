@@ -1,0 +1,31 @@
+services:
+  app-name:
+    image: python:3.13-slim
+    command: python /app/app.py
+    restart: "no"            # it runs on Komodo's schedule, then exits
+    init: true
+    mem_limit: 128m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SLACK_WEBHOOK: ${SLACK_WEBHOOK:?set this in Komodo}
+      DATA_DIR: /data
+    volumes:
+      - ./app.py:/app/app.py:ro
+      - /srv/data/app-name:/data
+
+  results-page:
+    image: python:3.13-slim
+    command: python -m http.server 8000 --directory /public
+    restart: unless-stopped
+    init: true
+    mem_limit: 64m
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:REPLACE_ME:8000"   # 8000 to 8999, not used by another app
+    volumes:
+      - /srv/data/app-name/public:/public:ro

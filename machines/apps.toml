@@ -1,0 +1,26 @@
+[[server]]
+name = "mini"
+[server.config]
+enabled = true
+
+[[server]]
+name = "air-1"
+[server.config]
+enabled = true
+
+[[server]]
+name = "air-2"
+[server.config]
+enabled = false        # true only while its virtual machine is on
+
+[[stack]]
+name = "appointment-checker"
+[stack.config]
+server = "air-1"       # where it runs
+repo = "islandwebllc-arch/home-lab"
+run_directory = "apps/appointment-checker"
+file_paths = ["compose.yaml"]
+ignore_services = ["appointment-checker"]   # it exits after each run, which is normal
+environment = """
+SLACK_WEBHOOK = [[SLACK_WEBHOOK]]
+"""

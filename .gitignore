@@ -1,0 +1,11 @@
+# Private planning documents
+/docs/
+
+.DS_Store
+__pycache__/
+*.env
+.env*
+core.env*
+*.key
+*.pem
+/data/
