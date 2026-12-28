@@ -1,5 +1,6 @@
 # The app map: every app and the one server it runs on.
-# Komodo loads this file. Removing an entry here removes it from Komodo.
+# Komodo loads this file. Removing an entry here doesn't stop the app: stop and delete it in Komodo too.
+# Add a new Air here only after it has connected, or Komodo will refuse its one-time key.
 
 [[server]]
 name = "mini"
@@ -10,11 +11,6 @@ enabled = true
 name = "air-1"
 [server.config]
 enabled = true
-
-[[server]]
-name = "air-2"
-[server.config]
-enabled = false        # true only while its virtual machine is on
 
 [[stack]]
 name = "appointment-checker"

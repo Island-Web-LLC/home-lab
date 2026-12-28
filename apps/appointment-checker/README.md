@@ -18,7 +18,7 @@ Watches AlohaQ, Honolulu's appointment site, for permit openings at the five Oah
 1. In Komodo, add `SLACK_WEBHOOK` as a secret variable.
 2. Deploy it on `air-1`. The first run posts "Appointment checker started" to Slack.
 3. Compare one date with the AlohaQ page.
-4. Add the schedule in Komodo, with failure alerts on.
+4. Add the schedule in Komodo. If Slack has no 4:17 p.m. post, the check failed: Komodo only alerts when it cannot start it.
 5. Once the network rules are active, share the results page. On `air-1`:
 
    ```bash

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.home-lab.check-mini</string>
+	<key>UserName</key>
+	<string>lab</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/lab</string>
+		<key>PATH</key>
+		<string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/usr/local/bin/check-mini.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>StandardErrorPath</key>
+	<string>/Users/lab/.check-mini/check-mini.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/lab/.check-mini/check-mini.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/lab</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+</dict>
+</plist>
