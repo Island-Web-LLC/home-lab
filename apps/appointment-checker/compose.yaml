@@ -2,7 +2,7 @@ services:
   appointment-checker:
     image: python:3.13-slim
     command: python /app/appointment_checker.py
-    restart: "no"
+    restart: "no"            # it runs on Komodo's schedule, then exits
     init: true
     mem_limit: 128m
     read_only: true

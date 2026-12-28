@@ -1,7 +1,7 @@
 # Mac jobs
 
-Jobs that run directly on an Air, outside containers.
+Jobs that run directly on an Air, outside a container. Komodo can't see these.
 
-| Job | Air | Script |
-| --- | --- | --- |
-| None yet | | |
+| Job | Air | Script | Starts with the Mac? |
+| --- | --- | --- | --- |
+| None yet | | | |

@@ -9,3 +9,6 @@ core.env*
 *.key
 *.pem
 /data/
+
+# Templates hold placeholders, never real values
+!*.template

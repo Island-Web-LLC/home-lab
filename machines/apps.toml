@@ -1,3 +1,6 @@
+# The app map: every app and the one server it runs on.
+# Komodo loads this file. Removing an entry here removes it from Komodo.
+
 [[server]]
 name = "mini"
 [server.config]
