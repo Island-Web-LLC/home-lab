@@ -36,3 +36,11 @@ name = "Run"
 executions = [
   { execution.type = "RunStackService", execution.params = { stack = "appointment-checker", service = "appointment-checker", no_tty = true, no_deps = true } },
 ]
+
+[[stack]]
+name = "actual"
+[stack.config]
+server = "air-1"
+repo = "Island-Web-LLC/home-lab"
+run_directory = "apps/actual"
+file_paths = ["compose.yaml"]
