@@ -2,7 +2,7 @@
 
 The household budget, using [Actual](https://actualbudget.org). Bank files are imported by hand.
 
-**Not deployed yet.** The container hasn't been run. **The lab has no backups.**
+**Not deployed yet.** Tested on the mini, not on `air-1`. **The lab has no backups.**
 
 | | |
 | --- | --- |
