@@ -16,10 +16,23 @@ enabled = true
 name = "appointment-checker"
 [stack.config]
 server = "air-1"       # where it runs
-repo = "islandwebllc-arch/home-lab"
+repo = "Island-Web-LLC/home-lab"
 run_directory = "apps/appointment-checker"
 file_paths = ["compose.yaml"]
 ignore_services = ["appointment-checker"]   # it exits after each run, which is normal
 environment = """
 SLACK_WEBHOOK = [[SLACK_WEBHOOK]]
 """
+
+[[procedure]]
+name = "appointment-checker-schedule"
+[procedure.config]
+schedule_format = "Cron"
+schedule = "0 17 7,12,16 * * ?"   # second minute hour: 7:17 a.m., 12:17 p.m. and 4:17 p.m.
+schedule_timezone = "Pacific/Honolulu"
+
+[[procedure.config.stage]]
+name = "Run"
+executions = [
+  { execution.type = "RunStackService", execution.params = { stack = "appointment-checker", service = "appointment-checker", no_tty = true, no_deps = true } },
+]

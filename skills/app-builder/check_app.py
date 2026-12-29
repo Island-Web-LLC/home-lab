@@ -14,14 +14,14 @@ import yaml
 
 FILES = ("compose.yaml", "README.md", "skill/SKILL.md")
 SERVICE_KEYS = {"image", "command", "restart", "init", "mem_limit", "read_only", "cap_drop",
-                "security_opt", "user", "environment", "ports", "volumes", "tmpfs", "depends_on"}
+                "security_opt", "user", "environment", "ports", "volumes", "tmpfs", "depends_on", "profiles"}
 STACK_KEYS = {"server", "repo", "run_directory", "file_paths", "ignore_services", "environment"}
 SECRET_NAME = re.compile(r"KEY|TOKEN|SECRET|PASS|WEBHOOK|CREDENTIAL|AUTH", re.I)
 SECRET_VALUE = re.compile(
     r"hooks\.slack\.com/services/\w|xox[abprs]-\w|xapp-\w|gh[opsu]_\w{20}|github_pat_\w|sk-[\w-]{20}"
     r"|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY")
 MAX_MEMORY_MB = 512
-REPO = "islandwebllc-arch/home-lab"
+REPO = "Island-Web-LLC/home-lab"
 
 
 class NoDuplicates(yaml.SafeLoader):
