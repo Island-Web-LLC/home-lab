@@ -1,0 +1,15 @@
+services:
+  actual:
+    image: actualbudget/actual-server:26.12.0
+    restart: unless-stopped
+    mem_limit: 512m
+    user: "1001:1001"          # the image's own `actual` account, not root
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+    ports:
+      - "127.0.0.1:8006:5006"
+    volumes:
+      - /srv/data/actual:/data
