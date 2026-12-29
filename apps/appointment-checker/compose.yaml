@@ -3,6 +3,7 @@ services:
     image: python:3.13-slim
     command: python /app/appointment_checker.py
     restart: "no"            # it runs on Komodo's schedule, then exits
+    profiles: [scheduled]    # only its schedule starts it
     init: true
     mem_limit: 128m
     read_only: true
@@ -17,7 +18,7 @@ services:
 
   results-page:
     image: python:3.13-slim
-    command: python -m http.server 8010 --directory /public
+    command: python -m http.server 8010 --directory /data/public
     restart: unless-stopped
     init: true
     mem_limit: 64m
@@ -28,4 +29,4 @@ services:
     ports:
       - "127.0.0.1:8010:8010"
     volumes:
-      - /srv/data/appointment-checker/public:/public:ro
+      - /srv/data/appointment-checker:/data:ro   # it serves only data/public
