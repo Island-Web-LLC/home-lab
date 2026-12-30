@@ -4,17 +4,16 @@ services:
     restart: unless-stopped
     init: true
     mem_limit: 512m
-    user: "1000:1000"          # the image's own account, not root
+    user: "0:0"                # Docker makes the data folder as root; every special power is dropped below
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     environment:
       CITY: oahu
-      TILES_DIR: /app/data     # the map is in the city folder inside this one
       NODE_OPTIONS: --max-old-space-size=384   # stay under mem_limit; the image's own setting is higher
       TRUST_PROXY: ""          # nothing public sits in front
     ports:
       - "127.0.0.1:8030:8787"
     volumes:
-      - /srv/data/living-hawaii:/app/data   # history, and the map in city
+      - /srv/data/living-hawaii:/app/data   # history; the map is in the image
     tmpfs: ["/tmp:size=32m"]
