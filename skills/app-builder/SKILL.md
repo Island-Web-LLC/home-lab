@@ -61,7 +61,7 @@ Use Python's standard library if it can do the job. If the app needs another pac
 - Both checks must pass. Fix the app, never the check.
 - The change should touch only `apps/NAME/` and `machines/apps.toml`.
 - Tests use sample data. Read the real site at most once, and only if the agreed plan allows it.
-- You have no Docker on the mini, so say clearly that the container itself is untested.
+- You can't run containers on the mini, so say clearly that the container itself is untested until its Komodo build and first start.
 
 If the check blocks something the app really needs, stop and ask. Only a person can make an exception.
 
@@ -96,6 +96,16 @@ Start from the template, but replace `app.py` and `test_app.py` with the app's o
 - Give OpenClaw its own login, read-only at first.
 - Change `skill/SKILL.md` to describe its API.
 - Many hosted apps need settings the check blocks. List each one and why, and ask.
+
+## Apps with their own image
+
+When an app needs an image built from its code, Komodo builds it, never GitHub Actions or your own Docker:
+
+- The Builder `mini-builder` runs builds in the Lima VM `lab` on the mini. You can't reach that VM directly; go through Komodo.
+- Create one Komodo Build per app, named after it: repo `Island-Web-LLC/NAME`, builder `mini-builder`, image registry ghcr.io, organization `island-web-llc`, version auto-increment left on so every build gets a new tag, and `--target` in extra args if the Dockerfile has a lab target. Anything the image needs (a map, a model file) must be fetched in the Dockerfile, pinned by checksum.
+- Run the Build through Komodo's API with your `ula` account, then give its version tag, such as `ghcr.io/island-web-llc/NAME:0.0.1`, in the app's `compose.yaml`. Never use `latest`.
+- Builders and Builds never go in `machines/apps.toml`: the automatic updater refuses the whole map if they do.
+- A new package on ghcr.io starts private. Ask a person to make it public before the app's pull request merges, because the updater tries each version once.
 
 ## Safety
 
