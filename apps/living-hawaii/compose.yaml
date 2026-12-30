@@ -1,6 +1,6 @@
 services:
   living-hawaii:
-    image: ghcr.io/island-web-llc/living-hawaii:REPLACE_ME   # the tag printed by living-hawaii's "image" workflow
+    image: ghcr.io/island-web-llc/living-hawaii:fe94a09c25695ed9b32165557186d93fda7d4896-1   # the tag printed by living-hawaii's "image" workflow
     restart: unless-stopped
     init: true
     mem_limit: 512m
