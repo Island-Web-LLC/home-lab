@@ -1,6 +1,6 @@
 services:
   living-hawaii:
-    image: ghcr.io/island-web-llc/living-hawaii:0.0.1   # built by the Komodo Build "living-hawaii" (Oahu map baked in)
+    image: ghcr.io/island-web-llc/living-hawaii:0.0.1   # built by the Komodo Build "living-hawaii" (Oahu map baked in); private on ghcr.io, Komodo logs in
     restart: unless-stopped
     init: true
     mem_limit: 512m
