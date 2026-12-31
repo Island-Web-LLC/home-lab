@@ -6,7 +6,7 @@
   "grants": [
     { "src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"] },
     { "src": ["autogroup:member"], "dst": ["tag:hub"], "ip": ["tcp:22", "tcp:443", "tcp:8000-8999"] },
-    { "src": ["autogroup:member"], "dst": ["tag:air"], "ip": ["tcp:22", "tcp:443"] },
+    { "src": ["autogroup:member"], "dst": ["tag:air"], "ip": ["tcp:22", "tcp:443", "tcp:8446"] },
     { "src": ["tag:hub"], "dst": ["tag:air"], "ip": ["tcp:22", "tcp:8000-8999", "tcp:11434"] },
     { "src": ["tag:air"], "dst": ["tag:air"], "ip": ["tcp:11434"] },
     { "src": ["tag:air"], "dst": ["tag:hub"], "ip": ["tcp:8443"] }
