@@ -6,6 +6,7 @@
 const REPO = "Island-Web-LLC/home-lab", GIT = `https://github.com/${REPO}`, MEMORY = "HOME_LAB_DEPLOYED";
 const ALERTER = "slack-alerts", SECRETS = ["SLACK_WEBHOOK"], CHECK = ARGS.check === true;
 const RESERVED = ["periphery", "komodo"]; // Komodo's own containers
+const REGISTRY = { registry_provider: "ghcr.io", registry_account: "islandwebllc-arch" }; // Komodo logs in, so lab images can stay private
 const STACK_KEYS = ["server", "repo", "run_directory", "file_paths", "ignore_services", "environment"];
 const SCHEDULE_KEYS = ["schedule_format", "schedule", "schedule_timezone", "schedule_alert", "schedule_enabled", "stage"];
 const SERVICE_KEYS = ["image", "command", "restart", "init", "mem_limit", "read_only", "cap_drop", "security_opt",
@@ -124,7 +125,7 @@ async function apply(commit, dir, memory, problems, news, save) {
         memory.apps[app] ??= "";
         await save();
         await put("Stack", app, { server_id: server.id, repo: REPO, branch: "main", commit, run_directory: config.run_directory,
-          file_paths: config.file_paths, ignore_services: config.ignore_services ?? [], environment: config.environment ?? "" });
+          file_paths: config.file_paths, ignore_services: config.ignore_services ?? [], environment: config.environment ?? "", ...REGISTRY });
       }
       if (schedule) await put("Procedure", `${app}-schedule`, { schedule_format: "Cron", schedule: schedule.schedule, schedule_timezone: "Pacific/Honolulu",
         schedule_alert: false, failure_alert: true, schedule_enabled: schedule.schedule_enabled !== false, stages: schedule.stage });
